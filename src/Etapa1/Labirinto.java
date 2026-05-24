@@ -1,9 +1,8 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
+package Etapa1;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.IllegalFormatCodePointException;
 import java.util.List;
 
 public class Labirinto {
@@ -15,7 +14,7 @@ public class Labirinto {
 
     private char[][] labirinto;
 
-    public void criarLabirinto(String filename) {
+    public void criaLabirinto(String filename) {
         try {
             List<String> linhas = Files.readAllLines(Paths.get(filename));
 
@@ -26,21 +25,14 @@ public class Labirinto {
 
             for (int i = 0; i < totalLinhas; i++) {
                 String linhaAtual = linhas.get(i);
+
                 for (int j = 0; j < totalColunas; j++) {
-                    if (j < linhaAtual.length()) {
-                        this.labirinto[i][j] = linhaAtual.charAt(j);
-                    }else{
-                        if (i >= totalLinhas - 2) {
-                            this.labirinto[i][j] = CAMINHO_ABERTO;
-                        }else{
-                            this.labirinto[i][j] = PAREDE;
-                        }
-                    }
+                    this.labirinto[i][j] = linhaAtual.charAt(j);
                 }
             }
-            System.out.println("Labirinto carregado!");
+
         } catch (IOException e) {
-            System.out.println("Erro ao criar Labirinto: " + e.getMessage());
+            throw new IllegalArgumentException("Erro ao carregar arquivo");
         }
     }
 
